@@ -31,6 +31,18 @@ number of missing values in each column.
 This step is important because missing values can affect 
 statistical analyses and machine learning models.
 
+### Removal of columns with missing values
+
+The three columns "Commentaire annulations", 
+"Commentaire retards au départ" and 
+"Commentaire retards à l'arrivée" were removed from the dataset.
+
+These variables contained between 94.6% and 100% missing values.
+Keeping them would provide very little useful information and 
+could complicate further data analysis.
+
+The remaining columns are retained for the next steps of the project.
+
 ## Statistical description
 
 We use descriptive statistics to understand the distribution 
