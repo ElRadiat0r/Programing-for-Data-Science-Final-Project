@@ -14,7 +14,7 @@ def compute_kpis(df):
         "Period": f"{df['date'].min():%b %Y} - {df['date'].max():%b %Y}",
         "Routes": f"{df['route'].nunique()}",
         "Trains that ran": f"{trains_ran / 1e6:.2f} M",
-        "Late at arrival (>5 min)": f"{late_rate:.1f} %",
+        "Late at arrival": f"{late_rate:.1f} %",
         "Late > 15 min": f"{late15_rate:.1f} %",
         "Cancelled": f"{cancel_rate:.1f} %",
     }

@@ -5,6 +5,12 @@ from task3_functions.function1 import *
 from task3_functions.function2 import *
 from task3_functions.function3 import *
 
+# add_features() uses display(), which only exists inside Jupyter:
+# make it available too when this file is run as a script (python main_function.py)
+import builtins
+from IPython.display import display
+builtins.display = display
+
 # Project constants (shown in the dashboard)
 MEMBERS = ["Clément ROGISSART", "Paul CALONNE", "Titouan DUCOURAU", "Fabiola MEFFO FAHA"]
 DATASET_NAME = "Régularité mensuelle TGV par liaisons (AQST) - SNCF open data"
@@ -30,7 +36,7 @@ def main(run_server=True):
     figures = {
         "1. Aggregation": (make_placeholder_figure("Least punctual TGV routes", "Waiting for Paul's query"),
                            "Which TGV routes are the least punctual, and which causes dominate each year?"),
-        "2. Frequent patterns": (make_placeholder_figure("Association rules (Apriori)", "Waiting for Titouan's query"),
+        "2. Frequent patterns": (make_placeholder_figure("Association rules (Apriori)", "Waiting for Paul's query"),
                                  "Which conditions (season, trip length, main cause, service) often go together with a high delay rate?"),
         "3. Forecast": (make_placeholder_figure("Forecast of the late rate (Prophet)", "Waiting for Titouan's query"),
                         "What share of TGV trains will be late over the next 12 months?"),

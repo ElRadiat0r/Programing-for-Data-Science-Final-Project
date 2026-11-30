@@ -29,7 +29,11 @@ Every function starts with `# Function`, `# Input` and `# Output` comments.
 pip install -r requirements.txt
 python main_function.py
 ```
-or, in the notebook, run all cells: the last cell calls `main()`.
+or, from a notebook cell (Jupyter started in this folder):
+```python
+from main_function import main
+app = main()
+```
 `main()` loads and cleans the data, runs the four queries, writes `Rogissart_dashboard.html`
 and starts the Dash server: open the address printed in the console (default http://127.0.0.1:8050).
 
