@@ -1,8 +1,18 @@
+# Python cache (never commit .pyc files)
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
+
+# Virtual environments and editor settings
 .venv/
 venv/
 .vscode/
+.idea/
+
+# Second datasets downloaded by main() (re-downloaded automatically)
+gares-de-voyageurs.csv
+frequentation-gares.csv
+
 # Old local work of Clément, replaced by the task*_functions structure: never push
 parts/
 build_notebook.py

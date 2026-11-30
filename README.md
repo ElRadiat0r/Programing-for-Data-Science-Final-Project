@@ -13,29 +13,32 @@ exploration and cleaning, aggregation, frequent pattern mining (Apriori), foreca
   and [Fréquentation en gares](https://ressources.data.sncf.com/explore/dataset/frequentation-gares/) (passengers per station).
 
 ## Repository structure
-| Path | Content |
-|---|---|
-| `Main.ipynb` | Working notebook (the final one is submitted as `Rogissart_notebook.ipynb`) |
-| `task1_functions/` | Task 1 - download, load, clean the data and add the indicators |
-| `task3_functions/` | Task 3 - dashboard: KPIs, Dash app (`build_dashboard`) and HTML export (`export_dashboard_html`) |
-| `main_function.py` | `main()`: calls every function in order and launches the dashboard |
-| `Rogissart_dashboard.html` | Static copy of the dashboard (evidence that it works), opens in any browser |
-| `regularite-mensuelle-tgv-aqst.csv` | The data |
+| Path | Content | Owner |
+|---|---|---|
+| `Rogissart_notebook.ipynb` | **Final notebook**: every function in its own cell, a single `main()` call in the last cell | Clément |
+| `task1_functions/` | Task 1 - download, load, clean the data and add the indicators | Titouan |
+| `task2_functions/function1.py` | Task 2 - queries 1 and 2: aggregation (`groupby`) and frequent patterns (Apriori) | Paul |
+| `task2_functions/function2.py` | Task 2 - query 3: forecast of the late rate (Prophet) | Titouan |
+| `task2_functions/function3.py` | Task 2 - query 4: spatial clustering of the stations (K-means, OPTICS) + second dataset | Fabiola |
+| `task3_functions/` | Task 3 - dashboard: KPIs, Dash app (`build_dashboard`) and HTML export (`export_dashboard_html`) | Clément |
+| `main_function.py` | `main()`: calls every function in the KDD order and launches the dashboard | Clément |
+| `Rogissart_dashboard.html` | Static copy of the dashboard (evidence that it works), opens in any browser | generated |
+| `Main.ipynb` | Working notebook of the exploration (task 1) | Titouan |
+| `regularite-mensuelle-tgv-aqst.csv` | The data | |
 
-Every function starts with `# Function`, `# Input` and `# Output` comments.
+Every function starts with `# Function`, `# Input` and `# Output` comments and returns its result
+(plot functions return a plotly figure, reused as it is in the dashboard).
 
 ## How to run
 ```bash
 pip install -r requirements.txt
+```
+Then either open `Rogissart_notebook.ipynb` and click **Run All**, or run the same code as a script:
+```bash
 python main_function.py
 ```
-or, from a notebook cell (Jupyter started in this folder):
-```python
-from main_function import main
-app = main()
-```
 `main()` loads and cleans the data, runs the four queries, writes `Rogissart_dashboard.html`
-and starts the Dash server: open the address printed in the console (default http://127.0.0.1:8050).
+and starts the Dash server: open the address printed under the last cell (default http://127.0.0.1:8050).
 
 ## The four queries
 | Query | Question | Technique |
@@ -44,3 +47,6 @@ and starts the Dash server: open the address printed in the console (default htt
 | Frequent patterns | Which conditions often go together with a high delay rate? | Apriori (support, confidence, lift) |
 | Temporal | What share of TGV trains will be late over the next 12 months? | Prophet (MAE, RMSE, MAPE) |
 | Spatial | Do stations form geographic groups with different punctuality? | K-means (elbow, silhouette), OPTICS (haversine) |
+
+## Results
+TODO before the deposit: one line per query with the final numbers (same as the conclusion slide).
