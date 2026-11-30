@@ -1,0 +1,9 @@
+pandas>=2.0
+numpy
+requests
+plotly>=5.20
+dash>=2.11
+mlxtend>=0.23
+prophet>=1.1.5
+scikit-learn
+ipykernel

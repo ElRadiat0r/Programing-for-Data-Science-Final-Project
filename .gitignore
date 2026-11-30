@@ -1,0 +1,9 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+# Old local work of Clément, replaced by the task*_functions structure: never push
+parts/
+build_notebook.py
+backup_before_pull_*/
