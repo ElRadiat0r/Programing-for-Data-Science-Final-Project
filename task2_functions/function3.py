@@ -73,11 +73,6 @@ def _download_station_data(file_path, dataset_id):
 # Input: file_path (str) -> path of the "gares de voyageurs" CSV
 # Output: stations (DataFrame) -> one row per station: name, latitude, longitude
 
-
-# Function: read the station locations (second dataset)
-# Input: file_path (str) -> path of the "gares de voyageurs" CSV
-# Output: stations (DataFrame) -> one row per station: name, latitude, longitude
-
 def load_stations(file_path):
 
     # 1. Download the dataset if necessary
@@ -142,11 +137,6 @@ def load_stations(file_path):
 
     return stations
 
-
-
-# Function: read the number of passengers per station (bonus dataset)
-# Input: file_path (str) -> path of the "frequentation en gares" CSV
-# Output: footfall (DataFrame) -> one row per station: name, number of passengers of the last year
 
 
 # Function: read the number of passengers per station (bonus dataset)

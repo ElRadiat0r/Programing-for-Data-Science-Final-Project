@@ -2,9 +2,9 @@ import os
 import pandas as pd
 import numpy as np
 
-# Function: summarise a DataFrame (shape, types, missing values, range of values)
-# Input: df (DataFrame) -> the data to explore, name (str) -> name printed in the titles
-# Output: summary (DataFrame) -> one row per column with its type, missing values and range
+# Function: clean the raw TGV data (English column names, unused columns dropped, dates, duplicates, impossible values)
+# Input: df (DataFrame) -> raw data returned by load_data()
+# Output: df (DataFrame) -> cleaned data, ready for add_features()
 
 def clean_data(df):
     df = df.copy()
