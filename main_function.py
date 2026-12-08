@@ -31,6 +31,7 @@ def main(run_server=True):
     # Step 1 - Selection: get the data (Task 1)
     download_data(DATASET_FILE, "regularite-mensuelle-tgv-aqst")
     df = load_data(DATASET_FILE)
+    explore_data(df, name="TGV punctuality (raw data)")
 
     # Step 2 - Cleaning and transformation (Task 1)
     df = clean_data(df)
